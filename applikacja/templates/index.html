@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>System Ankiet</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    background:#eef2f7;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+button{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin:5px;
+}
+
+a{
+    text-decoration:none;
+}
+</style>
+
+</head>
+<body>
+
+<h1>System Ankiet</h1>
+
+{% if not user_id %}
+
+<div class="card">
+
+<h3>Logowanie</h3>
+
+<form method="post" action="/login">
+
+<input name="email" placeholder="Email">
+<input name="password" type="password" placeholder="Hasło">
+
+<button>Zaloguj</button>
+<button formaction="/register">Rejestracja</button>
+
+</form>
+
+</div>
+
+{% else %}
+
+<div class="card">
+
+<h3>Nowa ankieta</h3>
+
+<form method="post" action="/create_survey_start">
+
+<input name="title" placeholder="Nazwa ankiety">
+
+<button>Utwórz ankietę</button>
+
+</form>
+
+<br>
+
+<a href="/logout">Wyloguj</a>
+
+</div>
+
+{% endif %}
+
+{% for s in surveys %}
+
+<div class="card">
+
+<h2>{{s.title}}</h2>
+
+<a href="/survey/{{s.id}}">
+<button>Wypełnij</button>
+</a>
+
+<a href="/results/{{s.id}}">
+<button>Wyniki</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

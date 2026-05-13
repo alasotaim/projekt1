@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>{{survey.title}}</title>
+
+<style>
+body{
+    font-family:Segoe UI;
+    background:#f4f7fb;
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+button{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.rating{
+    display:flex;
+    flex-direction:row-reverse;
+    justify-content:flex-end;
+}
+
+.rating input{
+    display:none;
+}
+
+.rating label{
+    font-size:40px;
+    color:#ccc;
+    cursor:pointer;
+}
+
+.rating input:checked ~ label{
+    color:gold;
+}
+
+.matrix-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.matrix-table td,
+.matrix-table th{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+<h1>{{survey.title}}</h1>
+
+<form method="post" action="/submit_survey/{{survey.id}}">
+
+{% for q in questions %}
+
+<div class="card">
+
+<h3>{{q.text}}</h3>
+
+{% if q.type == "single" %}
+
+{% for opt in q.options.split(",") %}
+<label>
+<input type="radio" name="{{q.id}}" value="{{opt}}">
+{{opt}}
+</label><br>
+{% endfor %}
+
+{% elif q.type == "multi" %}
+
+{% for opt in q.options.split(",") %}
+<label>
+<input type="checkbox" name="{{q.id}}" value="{{opt}}">
+{{opt}}
+</label><br>
+{% endfor %}
+
+{% elif q.type == "open" %}
+
+<textarea name="{{q.id}}" rows="5" style="width:100%;"></textarea>
+
+{% elif q.type == "rating" %}
+
+<div class="rating">
+
+<input type="radio" id="5{{q.id}}" name="{{q.id}}" value="5">
+<label for="5{{q.id}}">★</label>
+
+<input type="radio" id="4{{q.id}}" name="{{q.id}}" value="4">
+<label for="4{{q.id}}">★</label>
+
+<input type="radio" id="3{{q.id}}" name="{{q.id}}" value="3">
+<label for="3{{q.id}}">★</label>
+
+<input type="radio" id="2{{q.id}}" name="{{q.id}}" value="2">
+<label for="2{{q.id}}">★</label>
+
+<input type="radio" id="1{{q.id}}" name="{{q.id}}" value="1">
+<label for="1{{q.id}}">★</label>
+
+</div>
+
+{% elif q.type == "matrix" %}
+
+<table class="matrix-table">
+
+<tr>
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+
+{% for row in q.options.split(",") %}
+<tr>
+<td>{{row}}</td>
+
+<td><input type="radio" name="{{q.id}}_{{row}}" value="1"></td>
+<td><input type="radio" name="{{q.id}}_{{row}}" value="2"></td>
+<td><input type="radio" name="{{q.id}}_{{row}}" value="3"></td>
+<td><input type="radio" name="{{q.id}}_{{row}}" value="4"></td>
+<td><input type="radio" name="{{q.id}}_{{row}}" value="5"></td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<button>Wyślij ankietę</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

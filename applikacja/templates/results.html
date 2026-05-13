@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Wyniki</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    background:#f4f7fb;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Wyniki ankiety</h1>
+
+{% for item in results %}
+
+<div class="card">
+
+<h2>{{item.question}}</h2>
+
+<ul>
+
+{% for a in item.answers %}
+
+<li>{{a.answer}}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
